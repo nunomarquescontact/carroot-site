@@ -268,9 +268,9 @@ footer .brand{color:var(--terra);margin:0 0 .5rem;font-size:1.2rem}
 
 /* rabbit assistant */
 .bun{position:fixed;right:22px;bottom:0;z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
-.bun-btn{position:relative;width:120px;height:154px;border:none;background:none;padding:0;cursor:inherit;display:block;transform:translateY(40%);transition:transform .34s var(--ease);will-change:transform;filter:drop-shadow(0 10px 14px rgba(44,31,22,.26))}
+.bun-btn{position:relative;width:120px;height:154px;border:none;background:none;padding:0;cursor:inherit;display:block;transform:translateY(22%);transition:transform .34s var(--ease);will-change:transform;filter:drop-shadow(0 10px 14px rgba(44,31,22,.26))}
 .bun-btn img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:auto;pointer-events:none;transition:opacity .25s var(--ease)}
-.bun-btn .bun-rest{height:134px;opacity:1}
+.bun-btn .bun-rest{height:140px;opacity:1;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 88%);mask-image:linear-gradient(to bottom,#000 72%,transparent 88%)}
 .bun-btn .bun-up{height:154px;opacity:0}
 .bun-btn:hover,.bun-btn:focus-visible,.bun.open .bun-btn{transform:translateY(-6px)}
 .bun-btn:hover .bun-rest,.bun-btn:focus-visible .bun-rest,.bun.open .bun-btn .bun-rest{opacity:0}
@@ -318,7 +318,7 @@ footer .brand{color:var(--terra);margin:0 0 .5rem;font-size:1.2rem}
   .hero{min-height:auto}
   .hero .wrap{padding-block:clamp(2.6rem,10vw,3.6rem)}
   .mstrip span{padding:.95rem 1.1rem;font-size:1rem}
-  .bun-btn{width:96px;height:122px}.bun-btn .bun-rest{height:106px}.bun-btn .bun-up{height:122px}
+  .bun-btn{width:96px;height:122px}.bun-btn .bun-rest{height:112px}.bun-btn .bun-up{height:122px}
   .bun-hint{right:92px;bottom:52px}
 }
 @media (max-width:560px){
@@ -707,7 +707,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
     </form>
   </div>
   <button class="bun-btn" id="bunBtn" aria-label="Abrir assistente Carroot" aria-expanded="false">
-    <img class="bun-rest" src="assets/img/bun-rest.png" alt="" width="153" height="239" draggable="false">
+    <img class="bun-rest" src="assets/img/bun-rest.png" alt="" width="222" height="320" draggable="false">
     <img class="bun-up" src="assets/img/bun-up.png" alt="" width="431" height="726" draggable="false">
   </button>
   <span class="bun-hint" aria-hidden="true">Dúvidas? Fale comigo</span>
