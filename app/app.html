@@ -36,7 +36,7 @@ image-slot[data-ro]:not([data-filled]){opacity:0}
 @keyframes crDash{0%{transform:translateX(0);opacity:0}25%{opacity:1}100%{transform:translateX(-90px);opacity:0}}
 </style>
 </helmet>
-<div style="min-height:100vh;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:56px;padding:48px 24px;box-sizing:border-box;font-family:var(--font-body);color:var(--color-text)">
+<div style="min-height:100vh;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0;padding:0;height:100vh;overflow:hidden;box-sizing:border-box;font-family:var(--font-body);color:var(--color-text)">
 
 <sc-if value="{{ showIndex }}" hint-placeholder-val="{{ true }}">
 <aside style="flex:0 1 264px;display:flex;flex-direction:column;gap:24px;padding-top:8px">
@@ -1758,7 +1758,7 @@ class Component extends DCLogic {
     const first = (s.name.trim() || 'Mariana').split(' ')[0];
 
     return {
-      showIndex: this.props.showIndex !== false, ic: IC, is, index, scroller: this.scroller, back: this.back, phoneRef: this.phoneRef,
+      showIndex: false, ic: IC, is, index, scroller: this.scroller, back: this.back, phoneRef: this.phoneRef,
       viewOpts: [['c', 'Consumidor'], ['p', 'Produtor']].map(([id, label]) => { const on = s.viewAs === id; return { label, pressed: on ? 'true' : 'false', bg: on ? 'var(--color-accent-2-700)' : 'transparent', color: on ? 'var(--color-surface)' : 'var(--color-text)', pick: () => this.setState(z => ({ viewAs: id, carousel: z.carousel ? { track: id, i: 0 } : null, tour: null, tourRect: null })) }; }),
       reviewTutorial: () => this.startTutorial(s.viewAs), reviewSub: s.viewAs === 'p' ? 'Introdução e visita guiada para produtores' : 'Introdução e visita guiada da app',
       startExplore: () => { if (!this.state.onboarded) this.tab('home', { onboarded: true, carousel: { track: 'c', i: 0 } }); else this.tab('home'); },
@@ -2004,6 +2004,19 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+(function(){
+  function fit(){
+    var ph=document.querySelector('div[style*="868px"]');
+    if(!ph){return setTimeout(fit,100);}
+    var s=Math.min(window.innerWidth/414, window.innerHeight/868);
+    ph.style.transformOrigin='center center';
+    ph.style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  if(document.readyState!=='loading'){fit();}else{window.addEventListener('DOMContentLoaded',fit);}
+})();
 </script>
 </body>
 </html>
