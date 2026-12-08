@@ -1,0 +1,14 @@
+{
+  "name": "Carroot",
+  "short_name": "Carroot",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ECE3D2",
+  "theme_color": "#A6512A",
+  "icons": [
+    { "src": "assets/carroot-mark-hd.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/carroot-mark-hd.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
