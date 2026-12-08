@@ -1,4 +1,4 @@
-const CACHE = 'carroot-v1';
+const CACHE = 'carroot-v2';
 const CORE = [
   'index.html',
   'app.html',
@@ -25,8 +25,26 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+function isHtml(req) {
+  return req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
+}
+
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  // HTML/navigation: network first so updates show immediately; fall back to cache offline.
+  if (isHtml(e.request)) {
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy).catch(function () {}); });
+        return res;
+      }).catch(function () {
+        return caches.match(e.request).then(function (hit) { return hit || caches.match('app.html'); });
+      })
+    );
+    return;
+  }
+  // Other assets: cache first, then network (and cache the result).
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       return hit || fetch(e.request).then(function (res) {
