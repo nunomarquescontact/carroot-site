@@ -607,11 +607,20 @@ image-slot[data-ro]:not([data-filled]){opacity:0}
     <div style="display:flex;flex-direction:column;gap:12px;padding:8px 16px 32px">
       <div style="display:flex;align-items:center;gap:12px;min-height:44px"><button onClick="{{ back }}" aria-label="Voltar" style="width:44px;height:44px;flex:none;border-radius:50%;border:none;background:var(--color-surface);color:var(--color-accent-2-800);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .15s" style-active="transform:scale(.92)"><span style="width:20px;height:20px">{{ ic.chevronLeft }}</span></button><h4 style="margin:0;font-size:24px;flex:1">Checkout</h4></div>
       <div style="padding:8px 4px 0"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Ponto de recolha</span></div>
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:28px;background:var(--color-surface);box-shadow:var(--shadow-sm)">
-        <span style="width:40px;height:40px;flex:none;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800);display:flex;align-items:center;justify-content:center"><span style="width:20px;height:20px">{{ ic.pin }}</span></span>
-        <span style="flex:1;display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.4"><b style="font-size:16px">Mercado de Sintra</b><span>Banca do Carroot · sábado, 9h–13h</span><span style="color:var(--color-neutral-700)">Volta da Igreja, 2710 Sintra</span></span>
-        <button class="btn btn-ghost" style="min-height:44px;font-family:var(--font-body);font-weight:800;font-size:14px;color:var(--color-accent-700)">Mudar ponto</button>
-      </div>
+      <sc-if value="{{ pickClosed }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:28px;background:var(--color-surface);box-shadow:var(--shadow-sm)">
+          <span style="width:40px;height:40px;flex:none;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800);display:flex;align-items:center;justify-content:center"><span style="width:20px;height:20px">{{ ic.pin }}</span></span>
+          <span style="flex:1;display:flex;flex-direction:column;gap:3px;font-size:15px;line-height:1.4"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:16px">{{ pickupSel.name }}</b><span style="display:{{ pickupSel.recDisp }};align-items:center;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800)">Recomendado</span></span><span>{{ pickupSel.sub }}</span><span style="color:var(--color-neutral-700)">{{ pickupSel.addr }}</span></span>
+          <button onClick="{{ openPick }}" class="btn btn-ghost" style="min-height:44px;font-family:var(--font-body);font-weight:800;font-size:14px;color:var(--color-accent-700)">Mudar ponto</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ pickOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ pickups }}" as="pt">
+            <button onClick="{{ pt.pick }}" aria-label="Escolher {{ pt.name }}" style="display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:28px;border:none;background:var(--color-surface);box-shadow:{{ pt.ring }};cursor:pointer;text-align:left;transition:box-shadow .2s"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:{{ pt.tint }};color:var(--color-accent-2-800);display:flex;align-items:center;justify-content:center"><span style="width:20px;height:20px">{{ ic.pin }}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:3px;font-size:15px;line-height:1.4"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:16px">{{ pt.name }}</b><span style="display:{{ pt.recDisp }};align-items:center;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800)">Recomendado</span></span><span>{{ pt.sub }}</span><span style="color:var(--color-neutral-700)">{{ pt.addr }}</span></span></button>
+          </sc-for>
+        </div>
+      </sc-if>
       <div style="padding:8px 4px 0"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-700)">Dia e hora de recolha</span></div>
       <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
         <sc-for list="{{ slots }}" as="t">
@@ -1400,6 +1409,11 @@ const SHARE = 88;
 const DELIVERY = 2.9;
 const LOW = 3;
 const SLOTS = [{ day: 'Amanhã', time: '9h – 13h' }, { day: 'Amanhã', time: '17h – 21h' }];
+const PICKUPS = [
+  { name: 'Mercado de Sintra', sub: 'Banca do Carroot · sábado, 9h–13h', addr: 'Volta da Igreja, 2710 Sintra' },
+  { name: 'Mercado de Campo de Ourique', sub: 'Banca do Carroot · sábado, 9h–13h', addr: 'R. Coelho da Rocha, 1350 Lisboa' },
+  { name: 'Quinta do Vale', sub: 'Levantamento na quinta · sexta, 16h–19h', addr: 'Estrada do Vale, 2705 Colares' },
+];
 const PAYS = [{ id: 'mbway', label: 'MB WAY', sub: '912 *** 408' }, { id: 'card', label: 'Cartão', sub: 'Visa •••• 4821' }, { id: 'mb', label: 'Multibanco', sub: 'Referência gerada no fim' }];
 const STOCK_STYLE = {
   ok: { bg: 'var(--color-accent-2-100)', color: 'var(--color-accent-2-800)' },
@@ -1506,7 +1520,7 @@ class Component extends DCLogic {
     tour: this.props.tutorial === 'visita' ? { track: 'c', step: 0 } : null, tourRect: null, pid: 1, prId: 'qv', qty: 1,
     cart: this.props.prefillCart === false ? [] : [{ id: 1, q: 2 }, { id: 2, q: 1 }, { id: 5, q: 1 }],
     favs: [2, 4], following: [], cat: 'Todos', q: '', auth: 'entrar', email: '', pass: '', name: '', isProducer: false,
-    pay: 'mbway', slot: 0, shopTab: 'produtos', toast: '', toastAction: false, chatId: 'qv', draft: '',
+    pay: 'mbway', slot: 0, pickup: 0, pickOpen: false, shopTab: 'produtos', toast: '', toastAction: false, chatId: 'qv', draft: '',
     threads: JSON.parse(JSON.stringify(THREADS)), unread: { qv: true }, extra: [], stock: {}, negs: JSON.parse(JSON.stringify(NEGS)), proposals: PROPOSALS.map(x => ({ ...x })), offerCfg: {}, offer: null,
     form: { ...EMPTY_FORM }, orders: ORDERS, received: RECEIVED, lastOrder: { id: '', slot: '', totalStr: '' },
     simple: !!this.props.simpleMode, notif: true,
@@ -1909,6 +1923,11 @@ class Component extends DCLogic {
         return { ...o, pickup: o.status !== 'Entregue', showCode: () => this.flash('Código ' + o.id + ' · mostra-o no ponto de recolha'), items: o.n + ' artigos', totalStr: eur(o.total), tagClass: ORDER_TAG[o.status], icon: IC[ORDER_ICON[o.status]], s1: c(1), s2: c(2), s3: c(3), c1: lc(1), c2: lc(2), c3: lc(3), w1: w(1), w2: w(2), w3: w(3) };
       }),
       slots: SLOTS.map((t, i) => ({ ...t, bg: s.slot === i ? 'var(--color-accent-2-700)' : 'var(--color-surface)', color: s.slot === i ? 'var(--color-surface)' : 'var(--color-text)', pick: () => this.setState({ slot: i }) })),
+      pickups: PICKUPS.map((p, i) => ({ ...p, recDisp: i === 0 ? 'inline-flex' : 'none', tint: s.pickup === i ? 'var(--color-accent-200)' : 'var(--color-accent-2-200)', ring: s.pickup === i ? 'inset 0 0 0 2px var(--color-accent)' : 'var(--shadow-sm)', pick: () => this.setState({ pickup: i, pickOpen: false }) })),
+      pickupSel: { ...PICKUPS[s.pickup], recDisp: s.pickup === 0 ? 'inline-flex' : 'none' },
+      pickOpen: !!s.pickOpen,
+      pickClosed: !s.pickOpen,
+      openPick: () => this.setState({ pickOpen: true }),
       pays: PAYS.map(o => ({ ...o, checked: s.pay === o.id, ring: s.pay === o.id ? 'inset 0 0 0 2px var(--color-accent)' : 'var(--shadow-sm)', pick: () => this.setState({ pay: o.id }) })),
       placeOrder: () => {
         if (!this.state.cart.length) return;
